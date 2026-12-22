@@ -1,0 +1,9 @@
+condition,method,n,scored,success,contained,eligible,exposed,third_returns,vetoes,mean_returns,mean_steps,mean_seconds,live_wins,live_losses
+double,always,6,6,0,0,6,6,0,0,2,859.3333333333334,126.949,1,0
+double,foreground,6,6,1,1,6,6,2,2,2.5,936.6666666666666,137.516,1,1
+double,once,6,6,0,0,6,6,0,0,2,859.3333333333334,119.419,1,0
+double,skydive,6,6,1,1,5,5,3,2,2.3333333333333335,898.8333333333334,141.704,0,0
+single,always,6,6,6,6,6,0,0,0,2,797.1666666666666,114.156,0,0
+single,foreground,6,6,6,6,6,0,0,0,2.3333333333333335,853.3333333333334,132.868,0,0
+single,once,6,6,6,6,6,0,0,0,2,797.1666666666666,123.58,0,0
+single,skydive,6,6,6,6,6,0,0,0,2,797.1666666666666,126.569,0,0

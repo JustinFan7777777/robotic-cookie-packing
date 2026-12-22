@@ -1,0 +1,80 @@
+<!doctype html><html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 · A second grasp disturbance</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{background:#0a151f;color:#eff7fa;font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif;margin:0}
+main{width:min(96%,1160px);margin:auto;padding:36px 0 84px}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(28px,4.6vw,58px);line-height:1.05;letter-spacing:-.035em}
+p{max-width:92ch;color:#bbccdb}h2{font-size:28px;line-height:1.2;margin-top:32px}
+.cap{color:#75e5c1;font:600 14px/1.5 Menlo,monospace;letter-spacing:.055em}
+a{color:#94ebd0;text-underline-offset:4px}a:focus-visible,video:focus-visible{outline:3px solid #ffd08a}
+nav,.tools{display:flex;flex-wrap:wrap;gap:9px}nav{margin:20px 0}.tools{margin:10px 0}
+nav a,.tools a{display:inline-block;padding:8px 13px;background:#203849;border-radius:7px;font-weight:600;text-decoration:none}
+a:hover,.tools a:hover{color:white;text-decoration:underline}
+#player{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(280px,1fr);gap:22px;align-items:center;scroll-margin-top:18px}
+video{width:100%;aspect-ratio:16/9;border-radius:10px;background:#06111b}
+#now{margin-top:6px;font-size:24px}small{color:#b3c9d6;font-size:14px}
+a[aria-current=true]{background:#75e5c1;color:#0a151f}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;white-space:nowrap;text-align:right}
+table td,table th{padding:8px;border-bottom:1px solid #385566}table th{font-size:14px;font-weight:500;color:#b3c9d6}
+tr td:first-child,tr th:first-child{text-align:left}
+.live,.win{color:#75e5c1;font-weight:700}td a{color:inherit}.miss{color:#ffba9b}
+section{scroll-margin-top:14px}.scroll{overflow:auto}
+article{background:#142736;border-radius:14px;padding:18px 16px;margin:15px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.cards article{margin:0}
+.cardhead{display:flex;align-items:center;justify-content:space-between}
+.tag{font-size:13px;color:#ffd08a;line-height:1.3;text-align:right}
+.thumb{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;margin:12px 0}
+.cards .tools a{font-size:14px}.cards th,.cards td{padding:8px 5px}.cards td{font-size:15px}
+.hero{background:#142736;padding:21px;border-radius:12px;margin:20px 0}.hero p{margin:0}
+@media(max-width:940px){.cards,#player{grid-template-columns:1fr}#player{gap:12px}main{width:94%}}
+</style>
+<main>
+<p class="cap">A3 &nbsp; / &nbsp; MUJOCO &nbsp; / &nbsp; LIVE VISUAL INSPECTION</p>
+<h1>What if the replacement grasp is faulty?</h1>
+<nav><a href="#rates">Results</a><a href="#double">Second fault</a><a href="#single">Control</a><a href="#audit">Evidence</a></nav>
+<section id="player"><video controls playsinline preload="metadata" src="briefing.mp4" poster="@@POSTER@@"></video>
+<aside><p class="cap">NOW PLAYING</p><h2 id="now">Presentation cut</h2>
+<p>Each panel is a separate physical trial in MuJoCo. Watch the wrist image when the arm changes columns. Skydive chooses actions on the live page. V1 controls the motion.</p>
+<div class="tools">@@FEATURED@@</div>
+<small>Choose a movie below. Open it in a new tab to keep your place.</small>
+</aside></section>
+<section id="rates">
+<h2>Six new seeds, four policies, two conditions</h2>
+<div class="hero"><p>@@HEADLINE@@</p></div>
+<p>Rows count complete, stable targets. The containment check also requires no spills and the expected source count. The control includes the first disturbance only. The second fault is scheduled at the first replacement grasp after two physical returns.</p>
+<article>@@RATES@@</article>
+<p>The fixed policy returns twice and then carries. One look applies the foreground rule once and uses the fixed sequence if triggered. Foreground RGB reads every lift with its original 16 px threshold. Skydive checks the live camera views at each decision.</p>
+<div class="tools"><a href="results.png">Results figure</a><a href="diagnosis.png">Decision figure</a><a href="cases.png">Decisions by seed</a><a href="secondary-results.md">Report and narration</a></div>
+</section>
+<section id="double">
+<h2>Second disturbance</h2>
+<p>Select a still to play all four methods or a method name for the individual film. The decision refers to the third lift. The step count links to its raw trace. An asterisk marks a spill.</p>
+<div class="cards">@@DOUBLE@@</div>
+</section>
+<section id="single">
+<h2>Same layout, no new disturbance</h2>
+<p>These independent control trials keep the original tilt and allow normal dynamics during the next grasp. The fixed seed lets us check the motion history before the second fault.</p>
+<div class="cards">@@SINGLE@@</div>
+</section>
+<section id="audit"><h2>Verification and recordings</h2>
+<p>Only recorded simulation images appear in these movies. Individual clips accelerate motion 4× with edited waits. Comparison clips align control steps and add pauses. A shorter sequence of control steps does not directly imply faster execution in real time.</p>
+<div class="tools"><a href="analysis/rates.csv">Success rates</a><a href="analysis/cases.csv">Case comparisons</a><a href="analysis/pairs.csv">Paired controls</a><a href="analysis/trials.csv">All trials</a><a href="analysis/comparison.json">Decision audits</a><a href="secondary-protocol.md">Frozen protocol</a><a href="operator-prompt.txt">Live prompt</a><a href="versions.json">Versions</a><a href="README.md">Verification</a></div>
+</section>
+</main>
+<script>
+const video=document.querySelector('video'),links=document.querySelectorAll('a[data-play]');
+for(const a of links)a.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return;
+ e.preventDefault();
+ for(const item of links)item.removeAttribute('aria-current');
+ a.setAttribute('aria-current','true');
+ document.getElementById('now').textContent=a.title;
+ video.removeAttribute('poster');
+ video.src=a.getAttribute('href');
+ document.getElementById('player').scrollIntoView({block:'start'});
+ video.play().catch(()=>{video.controls=true});
+});
+</script></html>

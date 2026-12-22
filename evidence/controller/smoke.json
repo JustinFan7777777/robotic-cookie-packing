@@ -1,0 +1,10 @@
+[
+  {
+    "case": "2x5@basic",
+    "seed": 20000,
+    "success": true,
+    "steps": 425,
+    "score": 10,
+    "max_score": 10
+  }
+]

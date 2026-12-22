@@ -1,0 +1,21 @@
+{
+  "seed": 20201,
+  "profile": "offset",
+  "condition": "double",
+  "initial_match": true,
+  "prefix_match": true,
+  "third_match": true,
+  "exposed_match": true,
+  "all_scored": true,
+  "live_only_success": true,
+  "verified_unique": true,
+  "unique_contained": true,
+  "always_score": 9,
+  "foreground_score": 9,
+  "once_score": 9,
+  "skydive_score": 10,
+  "always_choice": "carry",
+  "foreground_choice": "carry",
+  "once_choice": "carry",
+  "skydive_choice": "return"
+}

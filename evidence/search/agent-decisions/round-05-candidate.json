@@ -1,0 +1,15 @@
+{
+  "round": 5,
+  "prior_sha256": "6af985551c2cd46c43f3d0c0df88961a5278de02ed4bfb07b895a054553c9d41",
+  "parameters": {
+    "pinch_height_m": 0.0085,
+    "target_column_bias_m": [
+      0,
+      -0.0025
+    ],
+    "tight_neighbor_clearance_m": 0.003,
+    "wall_samples": 5
+  },
+  "evidence": "Sol 读到第4轮3/7。源盒 medium/20002 已恢复，两个哨兵仍成功，倾斜盒仍在空抓时以0块结束。",
+  "prediction": "保持第四轮其余设置，将抓取高度从10降到8.5毫米以检验更深插入能否救回倾斜盒，同时检查已恢复的源盒 medium/20002 与两个哨兵，以及源盒触壁是否加剧。"
+}

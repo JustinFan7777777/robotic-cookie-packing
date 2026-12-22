@@ -1,0 +1,74 @@
+[
+  {
+    "case": "2x5@advanced",
+    "seed": 21007,
+    "success": true,
+    "steps": 496,
+    "score": 10,
+    "max_score": 10
+  },
+  {
+    "case": "2x10@basic",
+    "seed": 0,
+    "success": true,
+    "steps": 932,
+    "score": 20,
+    "max_score": 20
+  },
+  {
+    "case": "cross-column",
+    "seed": 0,
+    "success": true,
+    "steps": 455,
+    "score": 10,
+    "max_score": 10
+  },
+  {
+    "case": "rotated-target",
+    "seed": 0,
+    "success": true,
+    "steps": 445,
+    "score": 10,
+    "max_score": 10
+  },
+  {
+    "case": "2x5@basic",
+    "seed": 20000,
+    "success": true,
+    "steps": 425,
+    "score": 10,
+    "max_score": 10
+  },
+  {
+    "case": "prefilled",
+    "seed": 0,
+    "success": true,
+    "steps": 188,
+    "score": 5,
+    "max_score": 5
+  },
+  {
+    "case": "prefilled",
+    "seed": 1,
+    "success": true,
+    "steps": 198,
+    "score": 5,
+    "max_score": 5
+  },
+  {
+    "case": "prefilled",
+    "seed": 2,
+    "success": true,
+    "steps": 190,
+    "score": 5,
+    "max_score": 5
+  },
+  {
+    "case": "prefilled",
+    "seed": 3,
+    "success": true,
+    "steps": 185,
+    "score": 5,
+    "max_score": 5
+  }
+]

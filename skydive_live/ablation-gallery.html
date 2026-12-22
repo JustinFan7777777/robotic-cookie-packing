@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 · When should the arm put a grasp back?</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a151f;color:#edf5fb;font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{margin:auto;width:min(95%,1180px);padding:32px 0 100px}h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(32px,4.4vw,58px);line-height:1.05;letter-spacing:-.036em}h2{font-size:28px;margin-top:32px}h3{font-size:18px}p{color:#b5c9d5;max-width:86ch}nav,.links,.media{display:flex;flex-wrap:wrap;gap:8px}nav{margin:18px 0}a{color:#88e1c4;text-underline-offset:4px}a:focus-visible,video:focus-visible{outline:3px solid #ffd08a}nav a,.links a,.media a{padding:7px 12px;border-radius:7px;text-decoration:none;background:#1b3546;font-weight:600}a:hover{color:white;text-decoration:underline}.eyebrow{font:600 13px/1.6 Menlo,monospace;letter-spacing:.08em;color:#75e5c1}.theater{display:grid;grid-template-columns:minmax(0,2.45fr) minmax(255px,1fr);gap:20px;align-items:center}video{background:#04111b;width:100%;aspect-ratio:16/9;border-radius:12px}#now{margin-top:0;font-size:22px}aside .links{display:grid;margin:12px 0}.section{scroll-margin-top:18px}article{background:#142736;border-radius:14px;margin:16px 0;padding:18px}.panel{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.panel article{margin:0}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{padding:9px 8px;text-align:right;border-bottom:1px solid #2a4354;font-size:15px}th{font-weight:500;color:#b5c9d5}td:first-child,th:first-child{text-align:left}td a{color:inherit}.live{color:#75e5c1;font-weight:700}.loss{color:#ffb995}.media{margin:10px 0 4px}.media a{font-size:14px}.media small{padding:7px 0}small{font-size:14px;color:#b5c9d5}.visual{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.visual img{width:100%;border-radius:8px;display:block}.visual a{text-decoration:none}details{margin-top:15px}summary{cursor:pointer;color:#b5c9d5}.tag{color:#ffd08a;font-weight:600;margin-right:8px}a[aria-current=true]{background:#75e5c1;color:#102331}hr{margin:32px 0;border:0;border-bottom:1px solid #385566}
+@media(max-width:910px){.theater,.panel{grid-template-columns:1fr}.visual{grid-template-columns:1fr 1fr}aside .links{display:flex}td,th{padding:8px 5px}article{padding:12px}}@media(max-width:500px){.visual{grid-template-columns:1fr}.media a{font-size:13px}nav a{font-size:14px}}
+</style>
+<main>
+<p class="eyebrow">A3 &nbsp; / &nbsp; MUJOCO &nbsp; / &nbsp; VISUAL GRASP RECOVERY &nbsp; / &nbsp; 17 DEC 2026</p>
+<h1>When should the arm put a grasp back?</h1>
+<nav><a href="#matched">Matched results</a><a href="#clips">Three levels</a><a href="#previous">Original cases</a><a href="#audit">Data &amp; methods</a></nav>
+<section class="theater section" id="theater">
+<video controls playsinline preload="metadata" src="briefing.mp4" poster="comparisons/rules-20106-severe-lift.png"></video>
+<aside><p class="eyebrow">NOW SHOWING</p><h2 id="now">Visual recovery on seed 20106</h2>
+<p>Skydive reads the live page at each decision. V1 controls motion and contacts. These edited replays show the recorded simulator cameras.</p>
+<div class="links">@@FEATURES@@</div>
+<small>Use the player for full screen. Open a movie in a new tab to keep your place.</small></aside>
+</section>
+<div class="visual">
+<a href="mechanism.png"><img src="mechanism.png" alt="Seed 20106 at three severities">First grasp</a>
+<a href="results.png"><img src="results.png" alt="Matched five-method results">Matched outcomes</a>
+<a href="historical.png"><img src="historical.png" alt="Eight original severe cases">Original severe cases</a>
+</div>
+<section id="matched" class="section">
+<h2>Four layouts, three grasp conditions</h2>
+<p>Only the first lift is disturbed. Each mild perturbation scales the rotation and translation to one third of the severe setting. Each cell counts four trials. The same four layouts recur across the columns.</p>
+@@MATCHED@@
+<p>Success requires a full, stable target. An extra containment check requires the expected source count and no cookies outside either tray. A return is the operator’s request. Control steps measure simulator work and exclude desktop waiting time.</p>
+</section>
+<section id="clips" class="section">
+<h2>Watch the same layout at three severities</h2>
+<div class="links">@@STRENGTH@@</div>
+<p style="margin-top:14px">Use the two comparison buttons to play three runs side by side. Select a method for the individual film. Each trace links to the recorded decision log. The asterisk marks a spill.</p>
+<div class="panel">@@PRIMARY_CARDS@@</div>
+</section>
+<section id="previous" class="section">
+<h2>Return to the ten original layouts</h2>
+<p>Eight severe cases and two clean controls. These rows retain the first live trials. Four severe layouts also occur above, with new live trials and the same four scripted runs. Keep the two panels separate.</p>
+@@PREVIOUS@@
+<p>On seed 20120 the 20 px rule reached its decision limit. It counts as an unsuccessful attempt and has no course score. The previous severe panel helped inform the foreground rule.</p>
+<div class="panel">@@PREVIOUS_CARDS@@</div>
+</section>
+<hr>
+<section id="audit" class="section"><h2>Data and methods</h2>
+<p>There are 60 new and 34 retained episodes. The 110 entries across both panels include 16 shared recordings. Scripts receive the eligible column list and act on wrist pixels or a fixed schedule. Skydive receives visual instructions and operates the page. Condition names are hidden.</p>
+<div class="links">
+<a href="detectors.png">Detector analysis</a><a href="ablation-results.md">Study report</a><a href="ablation-protocol.md">Protocol</a>
+<a href="analysis/rates.csv">Rates</a><a href="analysis/trials.csv">Trials</a><a href="analysis/assignments.csv">Assignments</a>
+<a href="analysis/matching.csv">Initial conditions</a><a href="analysis/pairs.csv">Paired differences</a>
+<a href="analysis/comparison.json">Full analysis</a><a href="versions.json">Versions</a><a href="README.md">Verification</a>
+</div></section>
+</main>
+<script>
+const player=document.querySelector("video");
+const links=document.querySelectorAll("[data-movie]");
+for (const link of links) link.addEventListener("click", e=>{
+  if(e.button!==0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)return;
+  e.preventDefault();
+  for(const a of links)a.removeAttribute("aria-current");
+  link.setAttribute("aria-current","true");
+  document.getElementById("now").textContent=link.title;
+  player.removeAttribute("poster");
+  player.src=link.getAttribute("href");
+  document.getElementById("theater").scrollIntoView({block:"start"});
+  player.play().catch(()=>{player.controls=true;});
+});
+</script>
+</html>

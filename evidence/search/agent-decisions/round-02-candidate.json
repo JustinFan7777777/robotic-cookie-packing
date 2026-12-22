@@ -1,0 +1,15 @@
+{
+  "round": 2,
+  "parameters": {
+    "pinch_height_m": 0.0115,
+    "target_column_bias_m": [
+      0.0025,
+      0.0015
+    ],
+    "tight_neighbor_clearance_m": 0.003,
+    "wall_samples": 3
+  },
+  "evidence": "首轮仅减小紧邻间隙，七场 2/7，两哨兵均成功。源侧 medium/20001 仍在 source_wall 截到 7 块，倾斜盒仍在 lift_empty 截到 0 块，源侧 medium/20002 仍为 15 块。目标两个负场截停获 4 和 1 块，未严格恢复。历史倾斜盒有两段问题，即首列触壁和改选后零双指触觉。",
+  "prediction": "在首轮配置上仅将 pinch_height 提高 1.5 mm，减少抓取插入深度，观察两个源盒触壁场景能否改变终止阶段或严格恢复。更高夹持位也可能漏抓，源侧哨兵用于检查退步。",
+  "prior_sha256": "f8a42ab484332e12b4f6e83ba86da69134d83094a984a3762b9f83a0ecbf542b"
+}

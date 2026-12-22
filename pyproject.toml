@@ -1,0 +1,50 @@
+[project]
+name = "aiagentproject"
+version = "0.1.0"
+description = "Visual robotic cookie packing with grasp recovery and policy evaluation"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = ["a3-dual-arm-sim"]
+
+[project.optional-dependencies]
+train = [
+    "a3-dual-arm-sim[train]",
+    "torch>=2.7,<2.11",
+    "torchvision>=0.22,<0.26",
+]
+rl = [
+    "stable-baselines3>=2.7,<3",
+]
+
+[project.scripts]
+packing-eval = "aiagentproject.course_eval:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8,<10",
+    "ruff>=0.12,<1",
+]
+
+[build-system]
+requires = ["uv_build>=0.13.6,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.sources]
+a3-dual-arm-sim = { path = "third_party/a3_dual_arm_sim", editable = true }
+# Keep CUDA builds on Linux/Windows; macOS uses the default index's native wheels.
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+torchvision = [{ index = "pytorch-cu128", marker = "sys_platform == 'linux' or sys_platform == 'win32'" }]
+
+[[tool.uv.index]]
+name = "tuna"
+url = "https://pypi.tuna.tsinghua.edu.cn/simple"
+default = true
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"

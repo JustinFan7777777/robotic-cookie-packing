@@ -1,0 +1,72 @@
+{
+  "ids": [
+    "20261217-230141-788b91",
+    "20261217-230149-b42145",
+    "20261217-230227-c5a6ad",
+    "20261217-230322-b7057f"
+  ],
+  "methods": [
+    "always",
+    "once",
+    "foreground",
+    "skydive"
+  ],
+  "cue": [
+    {
+      "step": 135,
+      "seconds": 3.0625,
+      "tag": "lift-135",
+      "actions": [
+        "return",
+        "return",
+        "return",
+        "return"
+      ]
+    },
+    {
+      "step": 305,
+      "seconds": 8.5625,
+      "tag": "lift-305",
+      "actions": [
+        "return",
+        "return",
+        "return",
+        "return"
+      ]
+    },
+    {
+      "step": 494,
+      "seconds": 13.125,
+      "tag": "replacement",
+      "actions": [
+        "carry",
+        "carry",
+        "carry",
+        "carry"
+      ]
+    },
+    {
+      "step": 732,
+      "seconds": 21.8125,
+      "tag": "lift-732",
+      "actions": [
+        "carry",
+        "carry",
+        "carry",
+        "carry"
+      ]
+    },
+    {
+      "step": 801,
+      "seconds": 24.5,
+      "tag": "result",
+      "actions": [
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "seconds": 28.5
+}

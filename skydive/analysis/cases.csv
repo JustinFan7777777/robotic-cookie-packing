@@ -1,0 +1,13 @@
+seed,profile,condition,initial_match,prefix_match,third_match,exposed_match,all_scored,live_only_success,verified_unique,unique_contained,always_score,foreground_score,once_score,skydive_score,always_choice,foreground_choice,once_choice,skydive_choice
+20214,lean,double,True,True,True,True,True,False,False,False,9,9,9,9,carry,return,carry,carry
+20229,single,single,True,True,True,False,True,False,False,False,10,10,10,10,carry,carry,carry,carry
+20208,reverse,double,True,True,True,True,True,False,False,False,5,5,5,6,carry,carry,carry,return
+20220,single,single,True,True,True,False,True,False,False,False,10,10,10,10,carry,carry,carry,carry
+20215,shift,double,True,False,False,False,True,False,False,False,5,10,5,9,carry,return,carry,
+20201,single,single,True,True,True,False,True,False,False,False,10,10,10,10,carry,carry,carry,carry
+20229,slide,double,True,True,True,True,True,False,False,False,9,9,9,0,carry,carry,carry,return
+20214,single,single,True,True,True,False,True,False,False,False,10,10,10,10,carry,carry,carry,carry
+20220,edge,double,True,True,True,True,True,False,False,False,9,9,9,9,carry,carry,carry,carry
+20208,single,single,True,True,True,False,True,False,False,False,10,10,10,10,carry,carry,carry,carry
+20201,offset,double,True,True,True,True,True,True,True,True,9,9,9,10,carry,carry,carry,return
+20215,single,single,True,True,True,False,True,False,False,False,10,10,10,10,carry,carry,carry,carry

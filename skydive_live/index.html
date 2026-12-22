@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A3 · Live packing</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#101719;--panel:#1a2427;--edge:#35454a;--ink:#f5f6ef;--mute:#afc1c4;--mint:#95efcc;--amber:#ffd596;color-scheme:dark;font:16px/1.4 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}
+main{width:min(96vw,1450px);margin:auto}header,footer,.row,.meta,.hud,.btns{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:68px;border-bottom:1px solid var(--edge)}header strong{font-size:22px;letter-spacing:-.7px}header b{background:var(--mint);color:#0c3b32;padding:5px 9px;border-radius:7px;margin-right:10px}header span{color:var(--mute)}
+.mono,.label,small,#step,#status,footer{font:600 12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.045em;text-transform:uppercase}
+#status{color:var(--mint)}#status::before{content:"";display:inline-block;width:8px;height:8px;background:currentColor;border-radius:50%;margin-right:9px}
+#status[data-status=waiting]{color:var(--amber)}#status[data-status=error],.warn{color:#ffaf99}
+button,select,input{color:inherit;background:#253336;border:1px solid #46565a;border-radius:9px;font:inherit;font-weight:600;min-height:46px;padding:0 18px;cursor:pointer}
+button:enabled:hover,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+button:disabled{opacity:.42;cursor:default}
+button.primary{background:var(--mint);color:#11362b;border:1px solid transparent}
+button#stop{background:#392728;color:#ffb4a2;border:1px solid #804c43;min-height:36px;font-size:14px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(24px,2.1vw,34px);line-height:1.16;letter-spacing:-.035em}
+h2{font-size:clamp(22px,1.95vw,32px);line-height:1.16;letter-spacing:-.035em}
+p{color:var(--mute);line-height:1.42;font-size:16px}small,.mono,.label{color:var(--mute)}
+#intro{min-height:calc(100svh - 145px);display:grid;grid-template-columns:1fr .86fr;align-items:center;gap:9%;margin:auto;width:min(1050px,95%);padding:36px 0}
+.stack{display:grid;gap:19px}#intro h1{font-size:clamp(40px,4.3vw,70px);line-height:1.04;letter-spacing:-.055em}#intro p{font-size:18px}#intro small,.em{color:var(--mint)}
+.card{background:var(--panel);border:1px solid var(--edge);border-radius:16px;padding:26px}label{display:grid;gap:8px;font-size:14px;color:var(--mute)}select,input{color:var(--ink);width:100%;font-size:16px}
+#intro .detail,.detail{font-size:13px;line-height:1.4;color:var(--mute)}
+#work{margin:15px auto;width:min(100%,calc(100svh * 1.67))}.hud{margin-bottom:14px}#step{font-size:14px;color:var(--mute)}
+.layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr) minmax(247px,.70fr);gap:16px;align-items:stretch}
+figure,.decide{display:flex;flex-direction:column;gap:10px}
+figure,.decide,.bottom{border-radius:14px;background:var(--panel);border:1px solid var(--edge);padding:14px}
+figure .label{display:flex;justify-content:space-between;align-items:center}
+.feed{width:100%;aspect-ratio:1;position:relative;overflow:hidden;border-radius:7px;background:#0b1113;display:grid;place-items:center}
+.feed img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+img:not([src]){visibility:hidden}
+#grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);pointer-events:none}
+#grid div{display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:2% 0;border-left:1px dashed #fff9}
+#grid div:first-child{border-left:none}
+#grid b{background:#102724;color:#fff;line-height:1.15;font-size:clamp(15px,1.45vw,23px);text-align:center;padding:2px 10px;border-radius:4px}
+#notice{padding:0 1px;min-height:20px;color:var(--amber)}
+.decide{padding:20px;gap:15px}.decide.await{border-color:#ac8b57}.decide.await small{color:var(--amber)}.decide p{font-size:clamp(14px,1.15vw,18px)}
+#actions{display:grid;gap:10px;grid-template-columns:1fr 1fr;margin-top:auto}
+#actions button{min-height:54px;padding:4px 10px;font-size:18px}
+#actions.single{grid-template-columns:1fr}#actions button[data-choice]{border-color:#a2c9bc;color:var(--mint);background:#253b38}
+#actions button[data-choice=return]{color:var(--ink);background:#253336;border-color:#607379}
+.bottom{display:flex;align-items:center;gap:22px;margin-top:14px;padding:10px 15px}
+#right{width:65px;height:65px;border-radius:7px;display:block}
+#events{font-size:13px;white-space:pre-line;font-variant-numeric:tabular-nums;line-height:1.55}#tcp{font-size:15px;margin-top:4px;font-variant-numeric:tabular-nums}
+footer{color:#96a9ae;letter-spacing:.015em;font-size:11px;min-height:35px;padding:8px 0;border-top:1px solid var(--edge)}
+[hidden]{display:none!important}
+@media(max-height:820px) and (min-width:901px){header{height:54px}#work{margin:10px auto;width:min(100%,calc(100svh * 1.6))}.hud{margin-bottom:10px}.bottom{margin-top:10px;padding:8px 13px}#right{width:52px;height:52px}.decide{padding:15px;gap:11px}#actions button{min-height:46px}figure{padding:11px}.layout{gap:12px}}
+@media(max-width:900px){.layout{grid-template-columns:1fr 1fr}.decide{grid-column:span 2;display:grid;grid-template-columns:1fr 1fr}#actions{grid-column:2;grid-row:1/span 4;width:100%;margin:0}#intro{grid-template-columns:1fr;gap:28px}.bottom{flex-wrap:wrap}header .mono,#tcpBlock{display:none}}
+@media(max-width:600px){header strong{font-size:16px}header b{display:none}.decide{display:flex}.meta{gap:9px}header #status,#step{font-size:11px}.layout{gap:6px}figure{padding:5px}.label{font-size:10px}header strong{max-width:90px}#events{font-size:12px}.bottom,footer{flex-wrap:wrap}.mono{font-size:10px}}
+</style>
+<main>
+<header><strong><b>A3</b> Live packing</strong><span class="mono">MuJoCo &nbsp; / &nbsp; Simulation only</span>
+<div class="meta"><span id="status">Ready</span><button id="stop" hidden>Stop episode</button></div></header>
+<section id="intro">
+<div class="stack">
+<small>Vision-guided manipulation</small><h1>Fill the box in two lifts.</h1>
+<p>Choose a source column from the camera view. After each lift, inspect the gripper and decide whether to carry the load or put it back.</p>
+<p class="detail">The robot waits for each decision. The controller moves the arm and checks contact. The simulator evaluates the final layout.</p>
+</div>
+<div class="card stack">
+<label>Scene<select id="task"><option value="missing-columns">Missing columns</option><option value="2x5">Full source tray</option></select></label>
+<label>Scene seed<input type="number" id="seed" value="20000" min="0" max="999999" step="1"></label>
+<label>Operator label<select id="operator"><option>Manual</option><option>Skydive</option><option>UI test</option></select></label>
+<label style="display:flex;align-items:center"><input id="record" type="checkbox" style="width:18px;height:18px;min-height:0;accent-color:var(--mint)">Save simulator camera stream for replay</label>
+<button id="start" class="primary">Start live simulation</button>
+<p id="setupError" class="detail warn" role="alert" hidden></p>
+<p class="detail">The label is self-reported. Launch Skydive separately on your Mac.</p></div></section>
+<section id="work" hidden>
+<div class="hud"><h1 id="title">Fill the target box</h1><div id="step"></div></div>
+<div class="layout">
+<figure><div class="label"><span>Front camera</span><span id="time"></span></div>
+<div class="feed"><span class="mono">Connecting</span><img id="front" alt="Live front camera"></div></figure>
+<figure><div class="label"><span id="detailName">Left wrist</span><span id="detailTip"></span></div>
+<div class="feed"><span class="mono">Waiting for RGB</span><img id="detail" alt="Live wrist or rectified source tray">
+<div id="grid" hidden><div><b>A</b><b>A</b></div><div><b>B</b><b>B</b></div><div><b>C</b><b>C</b></div><div><b>D</b><b>D</b></div></div></div>
+</figure>
+<section class="decide" id="decision">
+<small id="tag"></small><h2 id="question"></h2><p id="message"></p><p id="hint"></p><div class="detail" id="notice" role="alert"></div>
+<div id="actions"></div>
+</section>
+</div>
+<div class="bottom">
+<img id="right" alt="Right wrist"><small>Right wrist</small>
+<div id="tcpBlock"><div class="mono">Left tool · XYZ mm</div><div id="tcp">—</div></div>
+<div style="margin-left:auto"><div class="mono">Recent actions</div><div id="events">Waiting for a decision</div></div>
+</div>
+</section>
+<footer><span id="run">A3 dual arm simulator &nbsp; · &nbsp; a3-simulator</span><span>Visual grasp recovery</span></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),headers={"X-A3":"__TOKEN__","Content-Type":"application/json"};
+let state={run:"",rev:-1},busy=false,online=true,initial=true;
+const skydiveMode=new URLSearchParams(location.search).has("skydive");
+if(skydiveMode){$("operator").value="Skydive";$("record").checked=true}
+const study="__SESSION_MODE__"==="study";
+const wristScale=Number("__WRIST_SCALE__")||1;
+if(study){
+ $("record").checked=true;$("record").disabled=true;
+ for(const id of ["step","time","tcpBlock"])$(id).hidden=true;
+ $("intro").querySelector("h1").textContent="Inspect every lift.";
+}
+const active=["starting","running","waiting","stopping"];
+const phase={approach:"Approaching",pre_close:"Preparing grip",descend:"Descending",close:"Grasping",lift:"Lifting",check_lift:"Inspecting",move_to_slot:"Transferring",lower:"Lowering",open:"Releasing",retract:"Retracting",check_release:"Checking release",observe:"Observing",return_high:"Returning",return_low:"Lowering",open_source:"Letting go",clear_source:"Clearing tray",retreat_source:"Retreating",full:"Verifying fill",hold:"Holding",finished:"Finished"};
+const words={idle:"Ready",starting:"Connecting",running:"In motion",waiting:"Your decision",stopping:"Stopping",stopped:"Stopped",finished:"Complete",error:"Error"};
+function text(id,value){$(id).textContent=value}
+function photo(id,value){if(value)$(id).src="data:image/jpeg;base64,"+value;else $(id).removeAttribute("src")}
+function button(label,callback,choice){
+ const b=document.createElement("button");b.textContent=label;
+ if(choice)b.dataset.choice=choice;
+ b.onclick=ev=>{if(ev.detail<2)callback()};$("actions").append(b);
+}
+function render(s){
+ const f=s.frame||{},waiting=s.status==="waiting",pick=waiting&&f.gate==="pick",lift=waiting&&f.gate==="lift",live=active.includes(s.status);
+ text("status",(s.operator?s.operator+" · ":"")+words[s.status]);$("status").dataset.status=s.status;
+ $("stop").hidden=!live;$("stop").disabled=s.status==="stopping";
+ $("intro").hidden=s.status!=="idle";$("work").hidden=s.status==="idle";
+ $("start").disabled=busy;
+ if(s.status==="idle")return;
+ text("run","Operator label · "+s.operator+"   /   "+s.task+"   /   Seed "+s.seed+"   /   "+s.run);
+ text("step","Step "+(f.step??0)+"   ·   "+(phase[f.phase]||f.phase||"Setup"));
+ text("time",f.sim!=null&&live?f.sim.toFixed(2)+" s sim":"");
+ text("title",s.status==="finished"?(s.success?"Success":"Incomplete")+"   ·   "+s.score+" / "+s.goal:"Fill the target box");
+ photo("front",f.front);photo("detail",pick?f.source:f.wrist);photo("right",f.right);
+ text("detailName",pick?"Source tray":"Left wrist");
+ $("detail").style.transform=lift?"scale("+wristScale+")":"none";
+ text("detailTip",pick?"Front RGB · rectified":lift&&wristScale>1?"Center crop · "+wristScale+"×":f.column?"Column "+f.column:"");
+ $("grid").hidden=!pick;
+ text("tcp",f.tcp&&live?f.tcp.map(x=>x.toFixed(1)).join("   /   "):"—");
+ text("events",s.events.slice(-3).map(e=>study?e.replace(/^\d+\s+/,""):e).join("\n")||"No actions yet");
+ $("decision").classList.toggle("await",waiting);
+ text("tag",waiting?"Decision "+String(f.ticket).padStart(2,"0")+" · Paused":live?"Controller":"Episode closed");
+ text("question",pick?"Choose a column":lift?"Carry this load?":s.status==="finished"?(s.success?"Box filled":"Check the result"):live&&s.status==="running"?(phase[f.phase]||"Executing"):words[s.status]);
+ text("message",s.status==="running"&&["pre_close","close","lift","descend","lower"].includes(f.phase)?"The arm is executing the selected batch.":s.message||"");text("notice","");
+ text("hint",lift?"Planned load · "+f.planned+" cookies":waiting?"The robot will wait for a choice.":live?"Wait for the next decision.":"");
+ $("actions").replaceChildren();$("actions").className=pick?"":"single";
+ if(waiting)for(const choice of f.choices){
+   const name=pick?"Pick "+choice:choice==="carry"?"Carry to target":"Return to source";
+   button(name,()=>post({op:"choose",ticket:f.ticket,choice},s.run),choice);
+ }
+ if(!live)button("Set up next episode",setup);
+}
+function setup(){
+ if(state.next_seed!=null)$("seed").value=state.next_seed;
+ $("intro").hidden=false;$("work").hidden=true;$("start").disabled=false;
+ text("status","Ready");text("run","A3 dual arm simulator   /   a3-simulator");
+}
+async function post(command,run=state.run){
+ if(busy||!online)return;
+ busy=true;for(const b of document.querySelectorAll("#actions button,#start"))b.disabled=true;
+ $("setupError").hidden=true;
+ try{
+ const r=await fetch("/command",{method:"POST",headers,body:JSON.stringify({...command,run}),signal:AbortSignal.timeout(5000)});
+ if(!r.ok)throw Error((await r.json()).error||"Command rejected");
+ }catch(err){
+   if(command.op==="start"){text("setupError",err.message);$("setupError").hidden=false}
+   else{text("notice",err.message);state.rev=-1}
+ }
+ finally{busy=false;$("start").disabled=false}
+}
+$("start").onclick=()=>{
+ if(!$("seed").value||!$("seed").reportValidity())return;
+ post({op:"start",task:$("task").value,seed:Number($("seed").value),operator:$("operator").value,record:$("record").checked});
+};
+$("stop").onclick=()=>post({op:"stop"});
+async function poll(){
+ for(;;){
+ try{
+ const r=await fetch("/state?"+state.rev,{headers,signal:AbortSignal.timeout(8500)});
+ if(r.status===403){location.reload();return}
+ if(!r.ok)throw Error("Connection lost");
+ const s=await r.json();
+ online=true;if(s.status){
+   state=s;render(s);
+   if(initial&&skydiveMode&&!active.includes(s.status))setup();
+   initial=false;
+ }
+ }catch(e){online=false;state.rev=-1;text("status","Disconnected");text("notice","No connection. Waiting for the console.");for(const b of document.querySelectorAll("button"))b.disabled=true;await new Promise(done=>setTimeout(done,1200))}
+ }
+}
+poll();
+</script>
+</html>

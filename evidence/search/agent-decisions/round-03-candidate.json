@@ -1,0 +1,15 @@
+{
+  "round": 3,
+  "parameters": {
+    "pinch_height_m": 0.01,
+    "target_column_bias_m": [
+      0.0025,
+      0.0015
+    ],
+    "tight_neighbor_clearance_m": 0.003,
+    "wall_samples": 5
+  },
+  "evidence": "第 2 轮提高抓取高度后严格成功仍 2/7，两哨兵保持成功。源 medium/20001 仍 source_wall，截停计数 7→1，倾斜盒 lift_empty 仍零块。目标负场 advanced 从 4→1、medium 从 1→3，均未恢复。回到第 1 轮配置以解除提高抓取高度所带来的变化。",
+  "prediction": "从第 1 轮基准仅把 wall_samples 从 3 提到 5，连续超阈触觉需要多两步才触发恢复，测试源盒与目标盒是否出现会自行消失的短时触碰。持续触壁仍会进入既有恢复，若其行为与第 1 轮相同则缺乏调整依据。",
+  "prior_sha256": "249ae817c3424be024ceaa862900a73d8b9c2e42b93b94e5b04d916f7b165d0e"
+}

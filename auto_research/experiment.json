@@ -1,0 +1,37 @@
+{
+  "base_commit": "4ec7c81d80b880b7992826186f87fb38b63df13e",
+  "sim_commit": "2c36be484fe4f3eb5abc1c73c03597a887ef68fd",
+  "lock_sha256": "66ca0b39c6c17006884776259591353e45f7a76bbca3d102f14e5fbba98e52cd",
+  "rounds": 6,
+  "random_seed": 20261206,
+  "hold_steps": 40,
+  "target_successes": 43,
+  "panel": [
+    ["source_xy", "2x10@medium-20001", false],
+    ["source_xy", "2x10@medium-20002", false],
+    ["source_xy", "tilted@basic-20001", false],
+    ["target_xy", "2x10@advanced-20002", false],
+    ["target_xy", "2x10@medium-20002", false],
+    ["source_xy", "2x10@medium-20000", true],
+    ["target_xy", "2x10@advanced-20001", true]
+  ],
+  "grid": {
+    "pinch_height_m": [0.010, 0.0115, 0.0085],
+    "target_column_bias_m": [[0.0025, 0.0015], [0.0025, -0.001], [0.0, -0.0025]],
+    "tight_neighbor_clearance_m": [0.004, 0.003],
+    "wall_samples": [3, 5]
+  },
+  "historic_evidence": [
+    "源盒 medium/20001 印证抓取偏移与触壁。第 44 步夹指触觉 50.6 N，源盒估计世界 xy 偏移 +8.30/-3.98 mm，正式以 9 块 hold:check.source_wall 结束。",
+    "源盒 medium/20002 的估计偏移约 -2.83/+9.60 mm。第 957 步已进 15 块但找不到连续目标槽，正式以 15 块结束。",
+    "源盒 tilted/20001 正式以 0 块 hold:check.lift_empty 结束。仅有历史终局证据，抓取高度上下扰动均列入网格。",
+    "目标盒 advanced/20002 的真值盒局部行向偏移约 +8.43 mm。第 1079 步贴邻两块短批触壁，单侧邻槽令 4 mm 紧邻间隙与偏移同向。",
+    "目标盒 medium/20002 的触壁批次没有单侧紧邻条件，第 816 步一指触觉 27.7 N，终局 0 块，紧邻间隙与双侧相邻的抵消条件无关。"
+  ],
+  "effects": {
+    "pinch_height_m": "垂直移动抓取 TCP 路点，检验更高预夹能否避开盒沿，或更低一点能否夹住倾斜饼干。",
+    "target_column_bias_m": "沿盒局部列轴移动放置 TCP，检验给第二列外壁保留更大余量及减少第一列外偏。",
+    "tight_neighbor_clearance_m": "仅在紧邻短批且两侧邻槽影响不抵消时沿盒局部行轴移动 TCP，回收与 advanced/20002 噪声同向的偏移。",
+    "wall_samples": "改变连续超阈值触觉触发碰壁恢复的样本数，检验能否容忍短时接触峰值。"
+  }
+}

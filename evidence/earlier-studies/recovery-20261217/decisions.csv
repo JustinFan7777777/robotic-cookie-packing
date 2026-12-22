@@ -1,0 +1,9 @@
+trial,run_id,step,ticket,column,planned,lifted,object_ids,button,tactile,outcome,wait_seconds
+1,20261217-171234-b5716f,108,2,A,5,2,0 1,return,wrong_count,detected,2.592
+1,20261217-171234-b5716f,277,4,A,5,5,0 1 2 3 4,carry,ok,correct_carry,1.178
+1,20261217-171234-b5716f,503,6,C,5,5,40 41 42 43 44,carry,ok,correct_carry,3.424
+2,20261217-171411-310d0b,119,2,A,5,5,0 1 2 3 4,carry,ok,correct_carry,90.352
+2,20261217-171411-310d0b,346,4,C,5,5,40 41 42 43 44,carry,ok,correct_carry,3.642
+3,20261217-171720-60ca31,119,2,A,5,5,0 1 2 3 4,carry,ok,correct_carry,4.881
+3,20261217-171720-60ca31,335,4,C,5,2,40 41,return,wrong_count,detected,2.513
+3,20261217-171720-60ca31,511,6,C,5,5,40 41 42 43 44,carry,ok,correct_carry,4.732

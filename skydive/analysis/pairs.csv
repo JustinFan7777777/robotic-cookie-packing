@@ -1,0 +1,7 @@
+seed,profile,matched_before_injection,all_controls_successful,verified_unique,unique_with_controls
+20214,lean,True,True,False,False
+20208,reverse,True,True,False,False
+20229,slide,True,True,False,False
+20215,shift,False,True,False,False
+20220,edge,True,True,False,False
+20201,offset,True,True,True,True

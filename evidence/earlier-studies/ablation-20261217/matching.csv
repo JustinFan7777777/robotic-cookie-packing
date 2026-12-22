@@ -1,0 +1,5 @@
+seed,runs,plans,phase_histories,shared_camera_steps,mismatched_steps,first_objects,pre_injection_poses
+20101,16,1,1,85,0,1,1
+20106,16,1,1,87,0,1,1
+20104,16,1,1,84,0,1,1
+20114,16,1,1,90,0,1,1

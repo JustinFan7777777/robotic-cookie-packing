@@ -1,0 +1,15 @@
+{
+  "round": 4,
+  "parameters": {
+    "pinch_height_m": 0.01,
+    "target_column_bias_m": [
+      0,
+      -0.0025
+    ],
+    "tight_neighbor_clearance_m": 0.003,
+    "wall_samples": 5
+  },
+  "evidence": "第 3 轮 2/7，两哨兵仍成功。触壁样本 3→5 后，源 medium/20001 由 7 块和 source_wall 变为 10 块，目标 medium/20002 由 1 块变为 5 块，两场都以 target_wall/return_low_timeout 结束。其余负场仍未严格恢复。历史目标帧显示行轴偏差明显，列轴沿 X 的余量调整仍能作为独立放置干预。",
+  "prediction": "保留第 3 轮的触壁判定，仅把两列局部 X 偏置由 +2.5/+1.5 调到 0/−2.5 mm，各自沿 −X 移 2.5/4 mm。第一列靠本侧外壁，第二列增加其外壁余量。预测至少一条新触发的目标触壁能推进；Y 错位未经直接修正，两条成功哨兵检验更换路径的副作用。",
+  "prior_sha256": "d645839aa45e9cbb72e738dcd2654773b7a2d7dfd695ba5bde043b5424c34932"
+}

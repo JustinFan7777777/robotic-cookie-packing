@@ -1,0 +1,6 @@
+* -text
+*.jpg binary
+*.png binary
+*.mp4 binary
+*.pt binary
+*.csv whitespace=cr-at-eol

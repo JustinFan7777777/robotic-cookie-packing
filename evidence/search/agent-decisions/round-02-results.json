@@ -1,0 +1,115 @@
+{
+  "arm": "agent",
+  "round": 2,
+  "snapshot": 6,
+  "code_sha": "4ec7c81d80b880b7992826186f87fb38b63df13e",
+  "parameters": {
+    "pinch_height_m": 0.0115,
+    "target_column_bias_m": [
+      0.0025,
+      0.0015
+    ],
+    "tight_neighbor_clearance_m": 0.003,
+    "wall_samples": 3
+  },
+  "cases": [
+    {
+      "condition": "source_xy=noise-4mm",
+      "case": "2x10@medium-20001",
+      "scene": "negative",
+      "phase": "hold:check.source_wall",
+      "failure_reason": "target incomplete: count=1, columns=(1, 0), held=0/5",
+      "score": 1,
+      "success": false,
+      "steps": 4086,
+      "wall_seconds": 970.12,
+      "hold_stopped": true,
+      "max_steps": 12000,
+      "result": "screen/round-02/agent/source_xy=noise-4mm/2x10@medium-20001/result.json"
+    },
+    {
+      "condition": "source_xy=noise-4mm",
+      "case": "2x10@medium-20002",
+      "scene": "negative",
+      "phase": "hold:decision.no_target_run",
+      "failure_reason": "target incomplete: count=15, columns=(10, 5), held=0/5",
+      "score": 15,
+      "success": false,
+      "steps": 1059,
+      "wall_seconds": 235.76,
+      "hold_stopped": true,
+      "max_steps": 12000,
+      "result": "screen/round-02/agent/source_xy=noise-4mm/2x10@medium-20002/result.json"
+    },
+    {
+      "condition": "source_xy=noise-4mm",
+      "case": "tilted@basic-20001",
+      "scene": "negative",
+      "phase": "hold:check.lift_empty",
+      "failure_reason": "scenario incomplete: targets=[0], source=80/70, outside=0",
+      "score": 0,
+      "success": false,
+      "steps": 664,
+      "wall_seconds": 53.6,
+      "hold_stopped": true,
+      "max_steps": 6000,
+      "result": "screen/round-02/agent/source_xy=noise-4mm/tilted@basic-20001/result.json"
+    },
+    {
+      "condition": "target_xy=noise-4mm",
+      "case": "2x10@advanced-20002",
+      "scene": "negative",
+      "phase": "hold:decision.no_target_run",
+      "failure_reason": "target incomplete: count=1, columns=(0, 1), held=0/5",
+      "score": 1,
+      "success": false,
+      "steps": 3114,
+      "wall_seconds": 605.03,
+      "hold_stopped": true,
+      "max_steps": 12000,
+      "result": "screen/round-02/agent/target_xy=noise-4mm/2x10@advanced-20002/result.json"
+    },
+    {
+      "condition": "target_xy=noise-4mm",
+      "case": "2x10@medium-20002",
+      "scene": "negative",
+      "phase": "hold:decision.no_target_run",
+      "failure_reason": "target incomplete: count=3, columns=(3, 0), held=0/5",
+      "score": 3,
+      "success": false,
+      "steps": 1963,
+      "wall_seconds": 336.18,
+      "hold_stopped": true,
+      "max_steps": 12000,
+      "result": "screen/round-02/agent/target_xy=noise-4mm/2x10@medium-20002/result.json"
+    },
+    {
+      "condition": "source_xy=noise-4mm",
+      "case": "2x10@medium-20000",
+      "scene": "sentinel",
+      "phase": "open",
+      "failure_reason": null,
+      "score": 20,
+      "success": true,
+      "steps": 937,
+      "wall_seconds": 214.5,
+      "hold_stopped": false,
+      "max_steps": 12000,
+      "result": "screen/round-02/agent/source_xy=noise-4mm/2x10@medium-20000/result.json"
+    },
+    {
+      "condition": "target_xy=noise-4mm",
+      "case": "2x10@advanced-20001",
+      "scene": "sentinel",
+      "phase": "retract",
+      "failure_reason": null,
+      "score": 20,
+      "success": true,
+      "steps": 1051,
+      "wall_seconds": 222.93,
+      "hold_stopped": false,
+      "max_steps": 12000,
+      "result": "screen/round-02/agent/target_xy=noise-4mm/2x10@advanced-20001/result.json"
+    }
+  ]
+}
