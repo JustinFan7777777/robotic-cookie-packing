@@ -218,7 +218,9 @@ def skydive():
 
 
 def search():
-    from auto_research.compare_arms import summary
+    # Isolated Python omits the script directory from the import path.
+    sys.path.insert(0, str(ROOT / "auto_research"))
+    from compare_arms import summary
 
     results = summary(S)
     rounds = read(S / "search-summary.json")["rounds"]
@@ -273,6 +275,7 @@ if __name__ == "__main__":
     skydive()
     search()
     import subprocess
+    sys.stdout.flush()
     subprocess.run(
         [sys.executable, "-B", str(ROOT / "skydive_live/verify_secondary.py"),
          str(ROOT / "skydive"), "--records-only"],
